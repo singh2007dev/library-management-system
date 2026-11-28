@@ -8,7 +8,7 @@ const findUserByEmail = (email, callback) => {
 
 const createUser = (name, email, hashedPassword, callback) => {
 
-    db.query("INSERT INTO users(name,email,password) VALUES(?,?,?)",
+    db.query("INSERT INTO users(name,email,password,role) VALUES(?,?,?,'user')",
         [name, email, hashedPassword], callback);
 
 };

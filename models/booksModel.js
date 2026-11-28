@@ -4,12 +4,12 @@ const getAllBooks = (title,limit, offset, callback) => {
 
     if (title) {
         db.query(
-            "SELECT * FROM books WHERE title LIKE ? LIMIT ? OFFSET ?",
+            "SELECT * FROM books WHERE title LIKE ? ORDER BY id ASC LIMIT ? OFFSET ?",
             [`%${title}%`, limit, offset],callback);
 
     } else {
         db.query(
-            "SELECT * FROM books LIMIT ? OFFSET ?",
+            "SELECT * FROM books ORDER BY id ASC LIMIT ? OFFSET ?",
             [limit, offset],callback);
     }
 };
@@ -17,13 +17,13 @@ const getAllBooks = (title,limit, offset, callback) => {
 const getTotalBooks = (title, callback) => {
     if (title) {
         db.query(
-            "SELECT COUNT(*) AS total FROM books WHERE title LIKE ?",
+            "SELECT COUNT(*) AS total, COALESCE(SUM(available_copies), 0) AS totalAvailableCopies FROM books WHERE title LIKE ?",
             [`%${title}%`],
             callback
         );
     } else {
         db.query(
-            "SELECT COUNT(*) AS total FROM books",
+            "SELECT COUNT(*) AS total, COALESCE(SUM(available_copies), 0) AS totalAvailableCopies FROM books",
             callback
         );
     }

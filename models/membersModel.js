@@ -4,12 +4,12 @@ const getAllmembers = (name,limit, offset,callback) => {
 
     if (name) {
         db.query(
-            "SELECT * FROM members WHERE name LIKE ? LIMIT ? OFFSET ?",
+            "SELECT * FROM members WHERE name LIKE ? ORDER BY id ASC LIMIT ? OFFSET ?",
             [`%${name}%`, limit, offset],callback);
 
     } else {
         db.query(
-            "SELECT * FROM members LIMIT ? OFFSET ?",
+            "SELECT * FROM members ORDER BY id ASC LIMIT ? OFFSET ?",
             [limit, offset],callback);
     }
 }

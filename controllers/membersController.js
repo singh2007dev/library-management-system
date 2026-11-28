@@ -1,12 +1,25 @@
 const { getAllmembers, gettingMember, addingMembers, updatingMembers, deletingMembers, getTotalMembers } =
     require("../models/membersModel")
 
+const parsePagination = (query) => {
+    const parse = (value, fallback, max) => {
+        if (value === undefined) return fallback;
+        if (!/^\d+$/.test(String(value))) return null;
+        const number = Number(value);
+        return Number.isSafeInteger(number) && number >= 1 && number <= max ? number : null;
+    };
+    const page = parse(query.page, 1, 1000000);
+    const limit = parse(query.limit, 10, 100);
+    return page && limit ? { page, limit } : null;
+};
+
 const getMembers = (req, res, next) => {
 
     const name = req.query.name
 
-    const page = parseInt(req.query.page) || 1;
-    const limit = parseInt(req.query.limit) || 10;
+    const pagination = parsePagination(req.query);
+    if (!pagination) return next(Object.assign(new Error("Page must be 1–1000000 and limit must be 1–100"), { status: 400 }));
+    const { page, limit } = pagination;
 
     const offset = (page - 1) * limit;
 
